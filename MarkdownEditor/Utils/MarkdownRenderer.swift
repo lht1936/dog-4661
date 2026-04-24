@@ -13,16 +13,6 @@ enum MarkdownRenderer {
         }
     }
     
-    static func renderToAttributedString(markdown: String) -> NSAttributedString {
-        let down = Down(markdownString: markdown)
-        
-        do {
-            return try down.toAttributedString(styler: MarkdownStyler())
-        } catch {
-            return NSAttributedString(string: markdown)
-        }
-    }
-    
     private static func wrapInHTMLTemplate(body: String, title: String) -> String {
         return """
         <!DOCTYPE html>
@@ -158,29 +148,5 @@ enum MarkdownRenderer {
         </body>
         </html>
         """
-    }
-}
-
-class MarkdownStyler: DownStyler {
-    override func style(codeBlock str: NSMutableAttributedString) {
-        str.addAttribute(.font, value: NSFont.monospacedSystemFont(ofSize: 14, weight: .regular), range: NSRange(location: 0, length: str.length))
-        str.addAttribute(.foregroundColor, value: NSColor.labelColor, range: NSRange(location: 0, length: str.length))
-    }
-    
-    override func style(inlineCode str: NSMutableAttributedString) {
-        str.addAttribute(.font, value: NSFont.monospacedSystemFont(ofSize: 14, weight: .regular), range: NSRange(location: 0, length: str.length))
-        str.addAttribute(.foregroundColor, value: NSColor.systemRed, range: NSRange(location: 0, length: str.length))
-    }
-    
-    override func style(heading1 str: NSMutableAttributedString) {
-        str.addAttribute(.font, value: NSFont.systemFont(ofSize: 28, weight: .bold), range: NSRange(location: 0, length: str.length))
-    }
-    
-    override func style(heading2 str: NSMutableAttributedString) {
-        str.addAttribute(.font, value: NSFont.systemFont(ofSize: 24, weight: .bold), range: NSRange(location: 0, length: str.length))
-    }
-    
-    override func style(heading3 str: NSMutableAttributedString) {
-        str.addAttribute(.font, value: NSFont.systemFont(ofSize: 20, weight: .semibold), range: NSRange(location: 0, length: str.length))
     }
 }
