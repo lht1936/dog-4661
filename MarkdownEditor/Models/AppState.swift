@@ -1,6 +1,7 @@
 import Foundation
 import SwiftUI
 import Combine
+import AppKit
 
 class AppState: ObservableObject {
     @Published var currentDocument: MarkdownDocument?
