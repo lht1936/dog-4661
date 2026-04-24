@@ -22,7 +22,8 @@ let package = Package(
             exclude: [
                 "MarkdownEditor.xcodeproj",
                 "MarkdownEditor.xcworkspace",
-                "README.md"
+                "README.md",
+                "Resources/Info.plist"
             ],
             sources: [
                 "MarkdownEditorApp.swift",
@@ -35,9 +36,6 @@ let package = Package(
                 "Utils/PDFExporter.swift",
                 "Utils/MarkdownRenderer.swift",
                 "Utils/NSAlert+Extensions.swift"
-            ],
-            resources: [
-                .copy("Resources/Info.plist")
             ]
         )
     ]
